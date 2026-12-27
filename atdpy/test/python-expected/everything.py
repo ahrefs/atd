@@ -309,6 +309,28 @@ class RecursiveClass:
 
 
 @dataclass
+class UnitAlias:
+    """Original type: unit_alias
+    """
+
+    value: None
+
+    @classmethod
+    def from_json(cls, x: Any) -> 'UnitAlias':
+        return cls(_atd_read_unit(x))
+
+    def to_json(self) -> Any:
+        return _atd_write_unit(self.value)
+
+    @classmethod
+    def from_json_string(cls, x: str) -> 'UnitAlias':
+        return cls.from_json(json.loads(x))
+
+    def to_json_string(self, **kw: Any) -> str:
+        return json.dumps(self.to_json(), **kw)
+
+
+@dataclass
 class Tagged:
     """Original type: tagged = { ... }
     """
@@ -905,28 +927,6 @@ class DefaultList:
 
     @classmethod
     def from_json_string(cls, x: str) -> 'DefaultList':
-        return cls.from_json(json.loads(x))
-
-    def to_json_string(self, **kw: Any) -> str:
-        return json.dumps(self.to_json(), **kw)
-
-
-@dataclass
-class UnitAlias:
-    """Original type: unit_alias
-    """
-
-    value: None
-
-    @classmethod
-    def from_json(cls, x: Any) -> 'UnitAlias':
-        return cls(_atd_read_unit(x))
-
-    def to_json(self) -> Any:
-        return _atd_write_unit(self.value)
-
-    @classmethod
-    def from_json_string(cls, x: str) -> 'UnitAlias':
         return cls.from_json(json.loads(x))
 
     def to_json_string(self, **kw: Any) -> str:

@@ -693,7 +693,7 @@ let rec json_writer env e =
   | Name (loc, (loc2, name, []), an) ->
       (let name = Atd.Type_name.basename name in
        match name with
-       | "bool" | "int" | "float" | "string" -> sprintf "_atd_write_%s" name
+       | "bool" | "int" | "float" | "string" | "unit" -> sprintf "_atd_write_%s" name
        | "abstract" -> "(lambda x: x)"
        | _ -> "(lambda x: x.to_json())")
   | Name (loc, _, _) -> not_implemented loc "parametrized types"
@@ -837,7 +837,7 @@ let rec json_reader env (e : type_expr) =
       (match import with
        | None ->
            (match base_name with
-            | "bool" | "int" | "float" | "string" -> sprintf "_atd_read_%s" base_name
+            | "bool" | "int" | "float" | "string" | "unit" -> sprintf "_atd_read_%s" base_name
             | "abstract" -> "(lambda x: x)"
             | local_name -> sprintf "%s.from_json" (class_name env local_name))
        | Some (import, _) ->

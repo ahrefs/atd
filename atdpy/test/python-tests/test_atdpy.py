@@ -324,5 +324,17 @@ def test_sum_repr_object() -> None:
         pass
 
 
+def test_unit_alias() -> None:
+    """`type unit_alias = unit` round-trips through JSON null (#399)."""
+    assert e.UnitAlias.from_json(None).value is None
+    assert e.UnitAlias(None).to_json() is None
+    assert e.UnitAlias.from_json_string("null").to_json_string() == "null"
+    try:
+        e.UnitAlias.from_json(42)
+        assert False, "Expected ValueError"
+    except ValueError:
+        pass
+
+
 # print updated json
 test_everything_to_json()

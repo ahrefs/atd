@@ -86,6 +86,8 @@ first line of the preformatted block
 
 type alias = int list
 
+type unit_alias = unit
+
 (* Test for <json repr="object"> on sum types.
    Tagged variants are encoded as single-key JSON objects {"Constructor": payload}
    instead of the default two-element array ["Constructor", payload].

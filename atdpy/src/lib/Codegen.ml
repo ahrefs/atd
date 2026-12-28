@@ -273,7 +273,7 @@ def _atd_bad_python(expected_type: str, json_value: Any) -> NoReturn:
                      f" type '{expected_type}' was expected: '{value_str}'")
 
 
-def _atd_read_unit(x: Any) -> None:
+def _atd_read_unit(x: Any) -> Any:
     if x is None:
         return x
     else:
@@ -381,7 +381,7 @@ def _atd_read_option(read_elt: Callable[[Any], Any]) \
     return read_option
 
 
-def _atd_write_unit(x: Any) -> None:
+def _atd_write_unit(x: Any) -> Any:
     if x is None:
         return x
     else:

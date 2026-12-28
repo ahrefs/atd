@@ -1,6 +1,9 @@
 in progress
 -----------
 
+* atdpy: Fix generated Python for `type t = unit` aliases, which called
+  a nonexistent `Unit.from_json` / `None.to_json()` instead of the
+  `_atd_read_unit` / `_atd_write_unit` runtime helpers (#399)
 * atdml: Allow user-defined `None` and `Some` constructors (#506)
 * atdml: Preserve the capitalization in the derived mli and ml files.
          For example, `Capitalized.atd` now becomes `Capitalized.mli`

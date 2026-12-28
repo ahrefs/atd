@@ -120,3 +120,5 @@ type tagged = {
   ext_tag: if.tag;
   priority: class.priority;
 }
+
+type unit_alias = unit

@@ -44,7 +44,7 @@ def _atd_bad_python(expected_type: str, json_value: Any) -> NoReturn:
                      f" type '{expected_type}' was expected: '{value_str}'")
 
 
-def _atd_read_unit(x: Any) -> None:
+def _atd_read_unit(x: Any) -> Any:
     if x is None:
         return x
     else:
@@ -152,7 +152,7 @@ def _atd_read_option(read_elt: Callable[[Any], Any]) \
     return read_option
 
 
-def _atd_write_unit(x: Any) -> None:
+def _atd_write_unit(x: Any) -> Any:
     if x is None:
         return x
     else:
@@ -302,6 +302,28 @@ class RecursiveClass:
 
     @classmethod
     def from_json_string(cls, x: str) -> 'RecursiveClass':
+        return cls.from_json(json.loads(x))
+
+    def to_json_string(self, **kw: Any) -> str:
+        return json.dumps(self.to_json(), **kw)
+
+
+@dataclass
+class UnitAlias:
+    """Original type: unit_alias
+    """
+
+    value: None
+
+    @classmethod
+    def from_json(cls, x: Any) -> 'UnitAlias':
+        return cls(_atd_read_unit(x))
+
+    def to_json(self) -> Any:
+        return _atd_write_unit(self.value)
+
+    @classmethod
+    def from_json_string(cls, x: str) -> 'UnitAlias':
         return cls.from_json(json.loads(x))
 
     def to_json_string(self, **kw: Any) -> str:
